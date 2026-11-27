@@ -1,0 +1,16 @@
+[Unit]
+Description=Cluster agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/cluster
+Environment=AGENT_PORT=9000
+Environment=CONTROLLER_URL=CONTROLLER_URL_VALUE
+Environment=AGENT_WORK_DIR=/opt/cluster/agent-data
+ExecStart=/opt/cluster/agent
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

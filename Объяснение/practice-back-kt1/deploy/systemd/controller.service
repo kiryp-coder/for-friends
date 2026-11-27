@@ -1,0 +1,20 @@
+# Описание службы systemd для КОНТРОЛЛЕРА. Копируется в /etc/systemd/system/ скриптом install-controller.sh.
+# Управление на vm1: systemctl status controller / journalctl -u controller -f
+
+[Unit]
+Description=Cluster controller
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/cluster
+# -config — путь к файлу настроек (флаг читается в cmd/controller/main.go).
+ExecStart=/opt/cluster/controller -config /opt/cluster/controller.json
+# Упал контроллер — systemd поднимет его через 2 с. Состояние он восстановит сам:
+# объявленные хосты — из конфига, остальные агенты перерегистрируются за 10 с,
+# работающие реплики найдутся опросом агентов (service discovery).
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

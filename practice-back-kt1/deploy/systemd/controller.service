@@ -1,0 +1,13 @@
+[Unit]
+Description=Cluster controller
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/cluster
+ExecStart=/opt/cluster/controller -config /opt/cluster/controller.json
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

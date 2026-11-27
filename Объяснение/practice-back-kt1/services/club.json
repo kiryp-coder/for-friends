@@ -1,0 +1,16 @@
+{
+  "name": "club",
+  "baseReplicas": 3,
+  "maxReplicas": 8,
+  "scaleUpWhenRequestsPerReplicaAbove": 15,
+  "scaleDownWhenRequestsPerReplicaBelow": 5,
+  "launch": {
+    "artifact": "club",
+    "args": [],
+    "env": {
+      "CLUB_NAME": "Cyber Arena",
+      "WORK_MS": "30"
+    },
+    "healthPath": "/health"
+  }
+}

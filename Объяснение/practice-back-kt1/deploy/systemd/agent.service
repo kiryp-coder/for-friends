@@ -1,0 +1,27 @@
+# Описание службы systemd для АГЕНТА. Копируется в /etc/systemd/system/agent.service
+# скриптом install-agent.sh (заглушку CONTROLLER_URL_VALUE он заменяет на настоящий адрес).
+# Управление на ВМ: systemctl status agent / restart agent / journalctl -u agent -f
+
+[Unit]
+Description=Cluster agent
+# Запускать после того, как поднялась сеть (агенту сразу нужно связаться с контроллером).
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Рабочая папка процесса.
+WorkingDirectory=/opt/cluster
+# Переменные окружения — их читает cmd/agent/main.go через readEnv.
+Environment=AGENT_PORT=9000
+Environment=CONTROLLER_URL=CONTROLLER_URL_VALUE
+Environment=AGENT_WORK_DIR=/opt/cluster/agent-data
+# Что запускать.
+ExecStart=/opt/cluster/agent
+# ОТКАЗОУСТОЙЧИВОСТЬ: если агент упал — systemd перезапустит его через 2 секунды.
+Restart=always
+RestartSec=2
+
+[Install]
+# Запускать при обычной загрузке системы (после systemctl enable).
+# Поэтому после `multipass start vm2` агент поднимается сам, без наших команд.
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+{
+  "listenAddress": ":8080",
+  "servicesDirectory": "services",
+  "artifactsDirectory": "artifacts",
+  "hosts": ["127.0.0.1:9000"],
+  "checkIntervalSeconds": 2,
+  "autoscaleIntervalSeconds": 5
+}
